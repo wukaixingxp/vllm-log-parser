@@ -1,4 +1,4 @@
-# LLM API Server Log Parser
+# VLLM Server Log Parser
 
 This Python script extracts received request prompts and generated responses from LLM API server logs. It matches requests with their corresponding responses using request IDs and provides structured output.
 
@@ -14,11 +14,11 @@ This Python script extracts received request prompts and generated responses fro
 ### Prequiste
 1. install vllm 0.10.2
 `uv pip install vllm==0.10.2 --torch-backend=auto`
-2. start vllm server and save logs:
+2. start vllm server with `--enable-log-outputs --enable-log-requests` to get logs, for example:
 ```
 vllm serve meta-llama/Llama-3.2-1B-Instruct --tensor-parallel-size  1          --gpu-memory-utilization 0.92     --enable-auto-tool-choice --tool-call-parser llama3_json  --max-num-seqs 50 --enforce-eager  --enable-log-outputs --enable-log-requests | tee example_server.log
 ```
-
+3. Send query to vllm endpoint and vllm will automatically log the input & output.
 
 ### Command Line Interface
 
